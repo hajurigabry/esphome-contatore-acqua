@@ -113,6 +113,10 @@ Dopo la prima configurazione i dati possono comparire con un po' di ritardo, anc
 
 - 2026-11-29: prima pubblicazione
 
+- ## Discussione
+
+Domande, idee e risultati sono benvenuti anche nel gruppo Facebook [Home Assistant + IA] (https://www.facebook.com/groups/1706755344326378/)
+
  ## Offrimi un caffè
 
 Se il progetto ti è stato utile puoi offrirmi un caffè: 
