@@ -94,6 +94,14 @@ Per sistemarla:
 
 Dopo la prima configurazione i dati possono comparire con un po' di ritardo, anche fino all'ora successiva.
 
+### Allarme perdite
+
+L'automazione è in [`home-assistant/allarme-perdite.yaml`](home-assistant/allarme-perdite.yaml):
+manda una notifica se la portata resta sopra 0 per 30 minuti. Impostazioni → Automazioni e scene →
+Crea automazione → Modifica in YAML, incolla il file e cambia i nomi delle entità con i tuoi.
+
+Limite: con 1 impulso per litro, l'allarme scatta solo per perdite da circa 0,5 L/min in su.
+
 ## Problemi incontrati
 
 - **Totale a 0 dopo aver tolto la corrente:** sull'ESP8266 serve `restore_from_flash: true`.
@@ -107,11 +115,13 @@ Dopo la prima configurazione i dati possono comparire con un po' di ritardo, anc
 
 - `contatore-acqua.yaml`: configurazione ESPHome
 - `secrets.example.yaml`: esempio dei segreti (il vero `secrets.yaml` non va caricato)
+- `schema-collegamenti.png`: schema dei collegamenti
 - `home-assistant/dashboard-card.yaml`: card per la dashboard
+- `home-assistant/allarme-perdite.yaml`: automazione allarme perdite
 
 ## Aggiornamenti
 
-- 2026-11-29: prima pubblicazione
+- 2026-11-29: prima pubblicazione, con card per la dashboard e allarme perdite
 
 - ## Discussione
 
