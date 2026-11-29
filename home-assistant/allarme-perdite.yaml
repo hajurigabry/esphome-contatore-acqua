@@ -1,0 +1,48 @@
+# Allarme perdite: avvisa se l'acqua scorre senza interruzioni per piu' di 30 minuti.
+# Manda una notifica sul telefono e, se hai Alexa Media Player, un annuncio sugli Echo.
+#
+# Come usarlo:
+#   1. Impostazioni -> Automazioni e scene -> Crea automazione -> menu (tre puntini) -> Modifica in YAML
+#   2. Incolla tutto questo file e salva
+#   3. Sostituisci sensor.sottoscala_test_d1_mini_portata_acqua con la tua Portata acqua
+#   4. Sostituisci notify.notify con il servizio del tuo telefono (es. notify.mobile_app_nome_telefono)
+#   5. Alexa: sostituisci i media_player.NOME_ECHO_... con i tuoi (Strumenti per sviluppatori -> Stati,
+#      cerca "media_player"). Se non usi Alexa Media Player, cancella l'ultimo blocco "Annuncio Alexa".
+#
+# Per provarlo: metti per un attimo "minutes: 1", tieni un rubinetto aperto e poi rimetti 30.
+#
+# Limite da conoscere: con 1 impulso per litro e timeout 2 min sul sensore di portata,
+# la portata torna a 0 se tra due impulsi passano piu' di 2 minuti. Quindi l'allarme
+# scatta solo per perdite di almeno circa 0,5 L/min. Le perdite piu' piccole non si vedono qui.
+
+alias: Allarme perdita acqua
+description: Avvisa con notifica e Alexa se l'acqua scorre per piu' di 30 minuti
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.sottoscala_test_d1_mini_portata_acqua
+    above: 0
+    for:
+      minutes: 30
+conditions: []
+actions:
+  # Prima la notifica sul telefono, cosi' arriva anche se la parte Alexa non e' configurata
+  - action: notify.notify
+    data:
+      title: Possibile perdita d'acqua
+      message: >
+        L'acqua scorre da oltre 30 minuti. Portata attuale: {{
+        states('sensor.sottoscala_test_d1_mini_portata_acqua') }} L/min.
+
+  # Annuncio Alexa (integrazione Alexa Media Player).
+  # Il servizio e' di solito notify.alexa_media. Se non lo trovi, in Strumenti per sviluppatori ->
+  # Azioni cerca "alexa_media". Se l'annuncio non parla, prova a cambiare "announce" in "tts".
+  - action: notify.alexa_media
+    continue_on_error: true
+    data:
+      message: Attenzione. L'acqua scorre da oltre 30 minuti. Possibile perdita.
+      data:
+        type: announce
+      target:
+        - media_player.NOME_ECHO_SALA
+        - media_player.NOME_ECHO_CUCINA
+mode: single
