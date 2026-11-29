@@ -13,10 +13,11 @@ Lettura a impulsi del contatore dell'acqua con una **D1 Mini** (ESP8266) e il **
 
 ## Hardware
 
-- D1 Mini (ESP8266)
+- D1 Mini (ESP8266)  https://link.amazon/B0aaiBf7s
 - Contatore con uscita a impulsi tramite reed: **1 impulso = 1 litro**  https://ebay.io/m/foT80G
-- Cavo di 1-1,5 m tra il reed e la scheda
-- Alimentatore USB di marca (se manca la corrente la scheda non conta)
+- Alimentatore USB di marca con cavo (se manca la corrente la scheda non conta)  https://link.amazon/B0cZGxwjg
+- Condensatore ceramico 100 nF (facoltativo)   https://link.amazon/B0fu6ga8z
+- Cavo collegamento contatore D1 mini (facoltativo)     https://link.amazon/B0bpliM84
 
 ## Collegamenti
 
