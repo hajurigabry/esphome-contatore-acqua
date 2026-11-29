@@ -29,6 +29,8 @@ Il reed ha due fili senza polarità:
 
 Il pin D2 usa il pull-up interno, quindi non servono resistenze. Un condensatore da 100 nF in parallelo al reed, vicino alla scheda, è facoltativo: serve solo se compaiono impulsi falsi.
 
+![Schema dei collegamenti](schema-collegamenti.png)
+
 ## Installazione
 
 1. Copia `secrets.example.yaml` in `secrets.yaml` e inserisci i tuoi dati.
