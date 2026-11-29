@@ -83,6 +83,11 @@ Per giornaliero e settimanale usa `value: 0`.
 
 - 2026-11-29: prima pubblicazione
 
+ ## Offrimi un caffè
+
+Se il progetto ti è stato utile puoi offrirmi un caffè: 
+https://www.buymeacoffee.com/paypal.me/JuriSusini
+
 ## Licenza
 
 MIT
