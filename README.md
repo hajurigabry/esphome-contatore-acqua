@@ -72,6 +72,28 @@ La card è in [`home-assistant/dashboard-card.yaml`](home-assistant/dashboard-ca
 Serve card-mod (da HACS) per lo stile. Dashboard → Modifica → Aggiungi card → Manuale,
 incolla il file e cambia i nomi delle entità con i tuoi.
 
+### Dashboard Energia
+
+1. Vai in Impostazioni → Dashboard → **Energia**.
+2. Nella parte dell'acqua aggiungi come fonte il sensore **Totale acqua** del dispositivo.
+3. Se la procedura lo chiede, scegli **Portata acqua** come sensore della portata.
+4. Non attivare il monitoraggio dei costi, a meno che tu non voglia calcolarli.
+5. Se compare il messaggio "Creare sensore acqua?", scegli **Annulla**.
+
+Il sensore **Totale acqua** ha unità `L`, `device_class: water` e `state_class: total_increasing`: sono i valori che Home Assistant si aspetta da un contatore dell'acqua.
+
+#### Attenzione ai salti del totale
+
+La dashboard Energia conta come consumo ogni salto del totale. Se correggi il valore con "Imposta totale litri" e il nuovo numero è molto diverso, nel grafico compare una barra enorme che non è un consumo reale.
+
+Per sistemarla:
+1. Strumenti per sviluppatori → **Statistiche**.
+2. Cerca `Totale acqua` e apri la riga del tuo dispositivo.
+3. Clicca il cestino con l'orologio, scegli l'intervallo con il picco e conferma.
+4. Ricalibra gli Utility Meter, come spiegato sopra.
+
+Dopo la prima configurazione i dati possono comparire con un po' di ritardo, anche fino all'ora successiva.
+
 ## Problemi incontrati
 
 - **Totale a 0 dopo aver tolto la corrente:** sull'ESP8266 serve `restore_from_flash: true`.
