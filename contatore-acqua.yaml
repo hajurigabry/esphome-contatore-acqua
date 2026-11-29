@@ -1,0 +1,126 @@
+# Contatore acqua a impulsi: D1 Mini + reed del contatore (1 impulso = 1 litro)
+# Reed collegato tra D2 e G. Segreti in secrets.yaml (vedi secrets.example.yaml).
+
+esphome:
+  name: esphome-web-db1071
+  friendly_name: test-d1-mini
+
+esp8266:
+  board: d1_mini
+  # Senza questa riga il totale torna a 0 quando manca la corrente
+  restore_from_flash: true
+
+logger:
+
+api:
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Contatore-Acqua-Fallback"
+    password: !secret ap_password
+  power_save_mode: none
+  reboot_timeout: 0s
+
+captive_portal:
+
+preferences:
+  # Salva il totale in flash ogni minuto (consuma meno cicli di scrittura)
+  flash_write_interval: 1min
+
+globals:
+  - id: totale_litri
+    type: float
+    restore_value: yes
+    initial_value: '0'
+
+debug:
+  update_interval: 60s
+
+sensor:
+  - platform: pulse_meter
+    pin:
+      number: D2
+      mode:
+        input: true
+        pullup: true
+    name: "Portata acqua"
+    id: portata_acqua
+    unit_of_measurement: "L/min"
+    device_class: volume_flow_rate
+    icon: "mdi:water-pump"
+    state_class: measurement
+    accuracy_decimals: 1
+    # Scarta gli impulsi doppi (rimbalzo del reed, vibrazioni dei tubi)
+    internal_filter: 500ms
+    # Dopo questo tempo senza impulsi la portata torna a 0.
+    # Con 1 impulso/litro, 2 min = portata minima misurabile circa 0,5 L/min
+    timeout: 2min
+    filters:
+      # Scarta portate impossibili
+      - clamp:
+          max_value: 60
+          ignore_out_of_range: true
+    total:
+      name: "Impulsi dall'avvio"
+      id: impulsi_avvio
+      internal: true
+      unit_of_measurement: "L"
+      accuracy_decimals: 0
+      on_value:
+        then:
+          - lambda: |-
+              static float ultimo = 0;
+              float delta = x - ultimo;
+              ultimo = x;
+              if (delta > 0) id(totale_litri) += delta;
+
+  - platform: template
+    name: "Totale acqua"
+    id: totale_acqua
+    unit_of_measurement: "L"
+    device_class: water
+    state_class: total_increasing
+    accuracy_decimals: 0
+    icon: "mdi:water"
+    update_interval: 10s
+    lambda: 'return id(totale_litri);'
+
+  - platform: uptime
+    name: "Tempo di attività"
+
+  - platform: wifi_signal
+    name: "Segnale Wi-Fi"
+    update_interval: 60s
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: "Motivo ultimo reset"
+  - platform: wifi_info
+    bssid:
+      name: "Wi-Fi BSSID"
+
+number:
+  # Serve a riallineare il totale con la lettura del quadrante
+  - platform: template
+    name: "Imposta totale litri"
+    optimistic: true
+    min_value: 0
+    max_value: 10000000
+    step: 1
+    mode: box
+    set_action:
+      - globals.set:
+          id: totale_litri
+          value: !lambda 'return x;'
+
+binary_sensor:
+  - platform: status
+    name: "Stato"
+    device_class: connectivity
