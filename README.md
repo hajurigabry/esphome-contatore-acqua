@@ -86,7 +86,7 @@ Per giornaliero e settimanale usa `value: 0`.
  ## Offrimi un caffè
 
 Se il progetto ti è stato utile puoi offrirmi un caffè: 
-paypal.me/JuriSusini
+https://www.buymeacoffee.com/paypal.me/JuriSusini
 
 ## Licenza
 
