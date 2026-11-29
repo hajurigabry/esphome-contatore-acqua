@@ -66,6 +66,12 @@ data:
 
 Per giornaliero e settimanale usa `value: 0`.
 
+### Card per la dashboard
+
+La card è in [`home-assistant/dashboard-card.yaml`](home-assistant/dashboard-card.yaml).
+Serve card-mod (da HACS) per lo stile. Dashboard → Modifica → Aggiungi card → Manuale,
+incolla il file e cambia i nomi delle entità con i tuoi.
+
 ## Problemi incontrati
 
 - **Totale a 0 dopo aver tolto la corrente:** sull'ESP8266 serve `restore_from_flash: true`.
@@ -79,6 +85,7 @@ Per giornaliero e settimanale usa `value: 0`.
 
 - `contatore-acqua.yaml`: configurazione ESPHome
 - `secrets.example.yaml`: esempio dei segreti (il vero `secrets.yaml` non va caricato)
+- `home-assistant/dashboard-card.yaml`: card per la dashboard
 
 ## Aggiornamenti
 
