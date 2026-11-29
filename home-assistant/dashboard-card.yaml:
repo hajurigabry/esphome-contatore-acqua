@@ -1,0 +1,137 @@
+# Card per la dashboard di Home Assistant: totale, portata, consumi e grafico a 14 giorni.
+#
+# Come usarla:
+#   1. Dashboard -> Modifica -> Aggiungi card -> Manuale
+#   2. Incolla tutto questo file
+#   3. Sostituisci i nomi delle entita' (sensor.sottoscala_test_d1_mini_...) con i tuoi.
+#      Li trovi in Strumenti per sviluppatori -> Stati, cercando "acqua".
+#
+# Requisiti:
+#   - card-mod (installabile da HACS) per lo stile con bagliore e sfondi colorati.
+#     Senza card-mod la card funziona lo stesso, ma con lo stile standard.
+#   - Gli Helper Utility Meter (giornaliero, settimana, mensile, annuale).
+#
+# Gli indicatori usano le card native "gauge": scala portata 0-45 L/min,
+# scala "Oggi" 0-300 L. Modifica min/max e le fasce di colore secondo i tuoi consumi.
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |
+      <center>
+
+      ### 💧 CONTATORE ACQUA
+
+      # {{ states('sensor.sottoscala_test_d1_mini_totale_acqua') | int(0) }} L
+
+      {% set p = states('sensor.sottoscala_test_d1_mini_portata_acqua') | float(0) %}
+      {% if p > 0 %}🔵 In uso adesso: **{{ p | round(1) }} L/min**{% else %}⚪ Nessun consumo in corso{% endif %}
+
+      </center>
+    card_mod:
+      style:
+        ha-markdown$: |
+          h3 { letter-spacing: 4px; opacity: 0.8; margin-bottom: 0; }
+          h1 {
+            font-size: 3.6em; margin: 4px 0;
+            color: #00e5ff;
+            text-shadow: 0 0 18px rgba(0,229,255,0.8);
+          }
+        .: |
+          ha-card {
+            background: linear-gradient(135deg, #0a1f44 0%, #0b5ea8 60%, #00b4d8 100%);
+            color: white;
+            border: 1px solid rgba(0,229,255,0.5);
+            box-shadow: 0 0 24px rgba(0,229,255,0.35);
+          }
+
+  - type: horizontal-stack
+    cards:
+      - type: gauge
+        entity: sensor.sottoscala_test_d1_mini_portata_acqua
+        name: PORTATA
+        min: 0
+        max: 45
+        needle: true
+        segments:
+          - from: 0
+            color: "#00e5ff"
+          - from: 15
+            color: "#ffb300"
+          - from: 30
+            color: "#ff1744"
+        card_mod:
+          style:
+            ha-gauge$: |
+              .value { font-size: 1.4em !important; }
+            .: |
+              ha-card {
+                background: radial-gradient(circle at 50% 100%, #0b3d6e 0%, #06142b 75%);
+                border: 1px solid rgba(0,229,255,0.6);
+                box-shadow: 0 0 20px rgba(0,229,255,0.4);
+                --primary-text-color: #e0f7ff;
+                --secondary-text-color: #7fdcff;
+              }
+      - type: gauge
+        entity: sensor.sottoscala_test_d1_mini_acqua_giornaliero
+        name: OGGI
+        min: 0
+        max: 300
+        needle: true
+        segments:
+          - from: 0
+            color: "#00e5ff"
+          - from: 150
+            color: "#ffb300"
+          - from: 250
+            color: "#ff1744"
+        card_mod:
+          style:
+            ha-gauge$: |
+              .value { font-size: 1.4em !important; }
+            .: |
+              ha-card {
+                background: radial-gradient(circle at 50% 100%, #0b3d6e 0%, #06142b 75%);
+                border: 1px solid rgba(0,229,255,0.6);
+                box-shadow: 0 0 20px rgba(0,229,255,0.4);
+                --primary-text-color: #e0f7ff;
+                --secondary-text-color: #7fdcff;
+              }
+
+  - type: grid
+    columns: 4
+    square: false
+    cards:
+      - type: tile
+        entity: sensor.sottoscala_test_d1_mini_acqua_giornaliero
+        name: Oggi
+        icon: mdi:calendar-today
+        color: blue
+        vertical: true
+      - type: tile
+        entity: sensor.sottoscala_test_d1_mini_acqua_settimana
+        name: Settimana
+        icon: mdi:calendar-week
+        color: cyan
+        vertical: true
+      - type: tile
+        entity: sensor.sottoscala_test_d1_mini_acqua_mensile
+        name: Mese
+        icon: mdi:calendar-month
+        color: teal
+        vertical: true
+      - type: tile
+        entity: sensor.sottoscala_test_d1_mini_acqua_annuale
+        name: Anno
+        icon: mdi:calendar
+        color: indigo
+        vertical: true
+
+  - type: statistics-graph
+    title: Consumo giornaliero (ultimi 14 giorni)
+    entities:
+      - sensor.sottoscala_test_d1_mini_totale_acqua
+    stat_types:
+      - change
+    chart_type: bar
+    period: day
+    days_to_show: 14
