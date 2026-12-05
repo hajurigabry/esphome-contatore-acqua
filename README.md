@@ -18,6 +18,8 @@ Lettura a impulsi del contatore dell'acqua con una **D1 Mini** (ESP8266) e il **
 - Alimentatore USB di marca con cavo (se manca la corrente la scheda non conta)  https://link.amazon/B0cZGxwjg
 - Condensatore ceramico 100 nF (facoltativo)   https://link.amazon/B0fu6ga8z
 - Cavo collegamento contatore D1 mini (facoltativo)     https://link.amazon/B0bpliM84
+- Schede compatibili: D1 Mini o NodeMCU con ESP8266. Per NodeMCU usa `board: nodemcuv2`.
+  Con ESP32 il file va adattato
 
 ## Collegamenti
 
@@ -34,7 +36,10 @@ Il pin D2 usa il pull-up interno, quindi non servono resistenze. Un condensatore
 
 ## Installazione
 
-1. Copia `secrets.example.yaml` in `secrets.yaml` e inserisci i tuoi dati.
+1. Apri il file dei segreti (in ESPHome Builder, pulsante **Secrets**) e aggiungi queste tre righe:
+   - `wifi_ssid`: il nome della tua rete Wi-Fi
+   - `wifi_password`: la password del tuo Wi-Fi
+   - `ap_password`: una password a tua scelta, di almeno 8 caratteri, per la rete di emergenza che la scheda crea se non trova il Wi-Fi
 2. In ESPHome crea un nuovo dispositivo e incolla `contatore-acqua.yaml`.
 3. Carica il firmware sulla D1 Mini.
 4. Home Assistant scopre il dispositivo; aggiungilo da Impostazioni → Dispositivi.
